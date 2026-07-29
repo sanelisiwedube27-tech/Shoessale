@@ -1,0 +1,67 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.mycompany.main.java;
+
+/**
+ *
+ * @author Student
+ */
+public class ShoesSales {
+
+    public static void main(String[] args) {
+        
+        String[] brands = {"Nike", "Adidas", "Reebok"};
+
+        int[][] sales = {{100, 150, 70},{88, 92, 103},{75, 45, 90},{65, 95, 175}};
+
+        System.out.println("===============================================");
+        System.out.println("          ULTIMATE SHOE SALES REPORT");
+        System.out.println("===============================================");
+
+        System.out.printf("%-10s %-10s %-10s %-10s%n", "Quarter", "Nike", "Adidas", "Reebok");
+
+        for (int i = 0; i < sales.length; i++) {
+            System.out.printf("Q%-9d", (i + 1));
+            for (int j = 0; j < sales[i].length; j++) {
+                System.out.printf("%-10d", sales[i][j]);
+            }
+            System.out.println();
+        }
+
+        System.out.println("\n===============================================");
+
+        for (int col = 0; col < brands.length; col++) {
+
+            int total = 0;
+            int min = sales[0][col];
+            int max = sales[0][col];
+
+            for (int row = 0; row < sales.length; row++) {
+
+                total += sales[row][col];
+
+                if (sales[row][col] < min) {
+                    min = sales[row][col];
+                }
+
+                if (sales[row][col] > max) {
+                    max = sales[row][col];
+                }
+            }
+
+            double average = (double) total / sales.length;
+
+            System.out.println("\nBrand : " + brands[col]);
+            System.out.println("Total Sales   : " + total);
+            System.out.printf("Average Sales : %.2f%n", average);
+            System.out.println("Minimum Sales : " + min);
+            System.out.println("Maximum Sales : " + max);
+        }
+
+        System.out.println("\n===============================================");
+        System.out.println("              END OF REPORT");
+        System.out.println("===============================================");
+    }
+}
